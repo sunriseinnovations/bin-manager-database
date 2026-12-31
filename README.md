@@ -5,7 +5,7 @@ SQLDelight database library for BinManager.
 ## Coordinates
 
 ```
-com.sunriseinnovations.binmanager:database:1.0.0
+com.sunriseinnovations.binmanager:database:1.0.1
 ```
 
 GitHub Packages:
@@ -40,5 +40,5 @@ maven {
     }
 }
 
-implementation("com.sunriseinnovations.binmanager:database:1.0.0")
+implementation("com.sunriseinnovations.binmanager:database:1.0.1")
 ```
