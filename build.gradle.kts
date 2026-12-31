@@ -62,16 +62,18 @@ sqldelight {
 publishing {
     repositories {
         mavenLocal()
-        maven {
-            name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/sunriseinnovations/bin-manager-database")
-            credentials {
-                username = providers.gradleProperty("gpr.user").orNull
-                    ?: System.getenv("GITHUB_ACTOR")
-                    ?: System.getenv("USERNAME")
-                password = providers.gradleProperty("gpr.key").orNull
-                    ?: System.getenv("GITHUB_TOKEN")
-                    ?: System.getenv("TOKEN")
+        val githubUser = providers.gradleProperty("gpr.user").orNull
+            ?: System.getenv("GITHUB_ACTOR")
+        val githubToken = providers.gradleProperty("gpr.key").orNull
+            ?: System.getenv("GITHUB_TOKEN")
+        if (!githubUser.isNullOrBlank() && !githubToken.isNullOrBlank()) {
+            maven {
+                name = "GitHubPackages"
+                url = uri("https://maven.pkg.github.com/sunriseinnovations/bin-manager-database")
+                credentials {
+                    username = githubUser
+                    password = githubToken
+                }
             }
         }
     }
