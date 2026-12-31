@@ -1,0 +1,33 @@
+CREATE TABLE UserEntity (
+    id INTEGER NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL
+);
+
+selectUser:
+SELECT *
+FROM UserEntity
+LIMIT 1;
+
+upsertUser:
+INSERT OR REPLACE INTO UserEntity(id, name)
+VALUES (1, ?);
+
+deleteUser:
+DELETE FROM UserEntity;
+
+CREATE TABLE CustomerEntity (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL
+);
+
+selectCustomers:
+SELECT *
+FROM CustomerEntity
+ORDER BY id ASC;
+
+insertCustomer:
+INSERT INTO CustomerEntity(name)
+VALUES (?);
+
+deleteCustomers:
+DELETE FROM CustomerEntity;
